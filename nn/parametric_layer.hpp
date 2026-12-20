@@ -20,10 +20,12 @@ class dense_layer : public Layer{
     public:
         //variabili fondamentali pesi, Nodi in input, Numero nodi
         Eigen::MatrixXd Wt;
+        Eigen::MatrixXd B;
         int Nin, Nnodes;
         //costruttore a differenza MNIST diretto XE con uniforme
         dense_layer(int Nn, int Ni):Nin(Ni), Nnodes(Nn){
             Wt = Eigen::MatrixXd(Nn, Ni);
+            B = Eigen::VectorXd::Zero(Nn);
             for(int i=0; i<Nn; i++){
                 for(int j=0; j<Ni;j++){
                     Wt(i,j) = randfunc();
@@ -36,7 +38,7 @@ class dense_layer : public Layer{
             throw std::runtime_error("[dense_layer] l'ingresso ha "
                 + std::to_string(input.rows()) + " righe, ne servono "
                 + std::to_string(Nin));
-        outputs = Wt * input;
+        outputs = Wt * input + B;
         return outputs;
         }
         //modulo per scrivere il tipo 
@@ -53,6 +55,9 @@ class dense_layer : public Layer{
                     os << Wt(i, j) << "\n";
                 }
             }
+            for(int i=0; i<Nnodes; i++){
+                os << B(i) << "\n";
+            }
         }
         //metodo per caricare i pesi da un file
         void load_weights(std::istream& is) override {
@@ -60,6 +65,9 @@ class dense_layer : public Layer{
                 for(int j=0; j<Nin; j++){
                     is >> Wt(i, j);
                 }
+            }
+            for(int i=0; i<Nnodes; i++){
+                is >> B(i);
             }
         }
         static dense_layer* create_from_stream(std::istream& is) { 
