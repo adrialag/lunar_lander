@@ -1,0 +1,20 @@
+# Build directories
+build/
+cmake-build-*/
+
+# Compiled binaries and object files
+*.o
+*.out
+*.exe
+*.so
+*.a
+
+# Temporary test outputs
+test_model.txt
+
+# IDE / editor files
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store

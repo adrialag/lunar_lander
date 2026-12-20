@@ -1,7 +1,7 @@
 {
 	"InstallScripts" : 
 	[
-		"/home/sir16/fisica/lunar_lander/build/cmake_install.cmake"
+		"/home/sir16/Fisica/lunar_lander/build/cmake_install.cmake"
 	],
 	"Parallel" : false
 }
