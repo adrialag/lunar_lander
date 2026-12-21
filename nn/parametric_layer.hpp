@@ -20,7 +20,7 @@ class dense_layer : public Layer{
     public:
         //variabili fondamentali pesi, Nodi in input, Numero nodi
         Eigen::MatrixXd Wt;
-        Eigen::MatrixXd B;
+        Eigen::VectorXd B;
         int Nin, Nnodes;
         //costruttore a differenza MNIST diretto XE con uniforme
         dense_layer(int Nn, int Ni):Nin(Ni), Nnodes(Nn){
@@ -77,6 +77,38 @@ class dense_layer : public Layer{
             dense_layer* output = new dense_layer(Nnodes, Nin);
             return output;
         }
+
+        //metodi per gestire il genoma
+        //restituisce il numero totale di parametri del denselayer
+        int num_par() const override{
+            return Nin * Nnodes + Nnodes;
+        }
+        //restituisce tuttto il genoma -> vettore con tutti i pesi e i bias
+        std::vector<double> get_genoma() const override{
+            std::vector<double> output;
+            for(int i=0; i<Nnodes; i++){
+                for(int j=0; j<Nin; j++){
+                    output.push_back(Wt(i,j));
+                }
+            }
+            for(int i=0; i<Nnodes; i++){
+                output.push_back(B(i));
+            }
+            return output;
+        }
+        //carica il genoma aggiornato dall'evoluzione
+        void set_genoma(const std::vector<double>& genoma) override{
+            for(int i=0; i<Nnodes; i++){
+                for(int j=0; j<Nin; j++){
+                    Wt(i,j) = genoma[i*Nin + j];
+                }
+            }
+            for(int i=0; i<Nnodes; i++){
+                B(i) = genoma[Nnodes * Nin + i];
+            }
+        }
+
+
 };
 
 #endif

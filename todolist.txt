@@ -1,1 +1,6 @@
 sequentail.hpp -> gestire le eccezioni di di create_layer
+
+21/12/2026
+-get_genome -> sequential, parametric
+-set_genome -> sequential, parametric
+-num_params -> sequential, parametric

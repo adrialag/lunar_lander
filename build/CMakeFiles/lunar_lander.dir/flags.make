@@ -6,5 +6,5 @@ CXX_DEFINES =
 
 CXX_INCLUDES = -isystem /usr/include/eigen3 -isystem /usr/include/opencv5
 
-CXX_FLAGS =  -Wall -std=gnu++17
+CXX_FLAGS =  -O3 -Wall -std=gnu++17
 

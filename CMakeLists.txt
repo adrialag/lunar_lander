@@ -3,7 +3,7 @@ project(lunar_lander)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall")
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O3 -Wall")
 
 #Librerie da trovare
 find_package(Eigen3 QUIET)
@@ -21,6 +21,7 @@ add_executable(lunar_lander ./src/lunar_lander.cpp)
 if(Eigen3_FOUND)
     target_link_libraries(lunar_lander Eigen3::Eigen)
     target_link_libraries(main Eigen3::Eigen)
+    target_link_libraries(evolution Eigen3::Eigen)
 else()
     message(STATUS "Eigen non trovata: uso libs/eigen")
     target_include_directories(lunar_lander PRIVATE libs/eigen)

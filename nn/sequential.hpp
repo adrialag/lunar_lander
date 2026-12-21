@@ -112,6 +112,28 @@ class Sequential : public Layer{
         const std::vector<std::unique_ptr<Layer>>& get_layers() const { return layers; }
         // at(): un indice sbagliato lancia std::out_of_range (Lezione 18)
         Layer* get_layer(int i) const { return layers.at(i).get(); }
+        //metodi per gestire il genoma
+        //metodo per ottenere sotto forma di genoma il vettore completo con tutti i pesi e i bias
+        std::vector<double> get_genoma() const override{
+            std::vector<double> output;
+            std::vector<double> output_strato;
+            for(const auto& l : layers){
+                output_strato = l->get_genoma();
+                output.insert(output.end(), output_strato.begin(), output_strato.end());
+            }
+            return output;
+        }
+        //metodo per modificare il genoma di tutti gli strati
+        void set_genoma(const std::vector<double>& genoma) override{
+            int n = 0;
+            int j;
+            for(const auto& l : layers){
+                j = l->num_par();
+                l->set_genoma(std::vector<double>(genoma.begin() + n, genoma.begin() + n + j));
+                n = n + j;
+            }
+        }
+
 };
 
 #endif
