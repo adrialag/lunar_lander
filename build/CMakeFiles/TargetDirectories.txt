@@ -1,5 +1,0 @@
-/home/sir16/Fisica/lunar_lander/build/CMakeFiles/main.dir
-/home/sir16/Fisica/lunar_lander/build/CMakeFiles/evolution.dir
-/home/sir16/Fisica/lunar_lander/build/CMakeFiles/lunar_lander.dir
-/home/sir16/Fisica/lunar_lander/build/CMakeFiles/edit_cache.dir
-/home/sir16/Fisica/lunar_lander/build/CMakeFiles/rebuild_cache.dir

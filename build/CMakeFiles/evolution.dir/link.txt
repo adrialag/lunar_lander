@@ -1,1 +1,0 @@
-/usr/bin/c++  -O3 -Wall CMakeFiles/evolution.dir/src/evolution.cpp.o -o evolution
