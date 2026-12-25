@@ -70,7 +70,7 @@ class Sequential : public Layer{
                 l->save_config(os);
                 l->save_weights(os);
             }
-            std::cout << "[Sequential] modello salvato in '" << filename << "'\n";
+            // std::cout << "[Sequential] modello salvato in '" << filename << "'\n";
         }
         //Devo chiamare le funzione di creazione finchè leggo qualcosa nel file
         void load_model(const std::string& filename) {
