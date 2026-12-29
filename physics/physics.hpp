@@ -3,6 +3,7 @@
 
 #include <Eigen/Dense>
 #include <cmath>
+#include "../nn/sequential.hpp"
 //si creano tre struct
 
 //struct params -> costanti del sistema
@@ -31,6 +32,15 @@ struct forze{
     double forza_inf;
     double forza_lat;
 };
+//funzione per creare la rete
+Sequential crea_rete(){
+    Sequential rete;
+    rete.add(std::make_unique<dense_layer>(12, 10));
+    rete.add(std::make_unique<tanh_layer>());
+    rete.add(std::make_unique<dense_layer>(2,12));
+    rete.add(std::make_unique<tanh_layer>());
+    return rete;
+}
 
 //funzione che gestisce effettivamente il passaggio temporale 
 inline variabili derivate(const variabili& a, const forze& f, const parametri& p){

@@ -31,6 +31,20 @@ struct config {
     double theta_max_land;
 };
 
+//funzione per generare uno stato casuale di partenza
+variabili random_stato(config& cfg){
+    variabili s = {
+        rng.ranf()*16.0 - 8.0,
+        rng.ranf()*15 + 15,
+        rng.ranf()*3 - 1.5,
+        rng.ranf()*2 - 1.,
+        rng.ranf()*0.4 - 0.2,
+        rng.ranf()*0.2 - 0.1,
+        rng.ranf()*0.4 - 0.2,
+        rng.ranf()*0.2 - 0.1
+    };
+    return s;
+}
 //enum class e struct serviranno per avere informazione su come è finito il lander
 enum class stato {in_corso, atterrato, crash, uscito, timeout};
 struct risultato_simulazione{
@@ -137,7 +151,7 @@ inline risultato_simulazione episodio(const variabili& s, const config& cfg, con
     fit = fit / step;
     if (iniziale == stato::atterrato) fit += 100.0;
     if (iniziale == stato::crash || iniziale == stato::uscito) fit -= 50.0;
-    if (iniziale == stato::timeout) fit -= 25.0;
+    if (iniziale == stato::timeout) fit -= 50.0;
     return {fit, iniziale, step, stato_simulazione};
 }
 

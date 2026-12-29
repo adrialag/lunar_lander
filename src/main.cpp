@@ -29,7 +29,7 @@ int main(){
     std::cin >> s.theta_punto;
     
     //CONFIGURAZIONE STANDAR LANDER + PENDOLO
-    config cfg = {0.02, 1000, 25., 40., 12., 12., 3., 0.5, 3.5, 40, 8.1, 6.
+    config cfg = {0.02, 2000, 25., 40., 12., 12., 3., 0.5, 3.5, 40, 8.1, 6.
     ,2., 1.5, 2.0, 0.25, 0.30};
     parametri p = {10., 1.5, 1.5, 5., 1.62, 1., 0.05};
 
